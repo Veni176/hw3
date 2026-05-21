@@ -3,6 +3,7 @@ package pu.fmi.webprogramming.repository;
 import org.springframework.stereotype.Repository;
 import pu.fmi.webprogramming.model.Courier;
 import pu.fmi.webprogramming.model.Customer;
+import pu.fmi.webprogramming.model.Delivery;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +26,17 @@ public class CourierRepository {
                 .orElse(null);
 
     return availableCourier;
+  }
+
+  public Courier findById(Long id) {
+    for (Courier courier : couriers) {
+      if (courier.getId().equals(id)) {
+        return courier;
+      }
+    }
+
+    //        throw new DeliveryCustomException("Delivery with such id does not exist");
+    return null;
   }
 
   public List<Courier> getAllCouriers() {
